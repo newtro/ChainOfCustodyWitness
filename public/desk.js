@@ -11,7 +11,7 @@ try {
     call.hidden = false;
     status.textContent = phone;
   } else {
-    const {freshInterview, opening, publicTurn} = await import("/interview.js");
+    const {freshInterview, openingClaim, publicTurn} = await import("/interview.js");
     let state = freshInterview();
     const transcript = document.querySelector("#transcript");
     const question = document.querySelector("#question");
@@ -27,7 +27,7 @@ try {
     const reset = () => {
       state = freshInterview();
       transcript.replaceChildren();
-      append("Mara Venn", opening.split(" ... ").at(-1));
+      append("Mara Venn", openingClaim);
     };
 
     document.querySelector("#question-form").addEventListener("submit", (event) => {

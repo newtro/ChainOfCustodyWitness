@@ -74,8 +74,9 @@ function voiceXml(url) {
     reportInputDuringAgentSpeech: "speech",
     transcriptionProvider: "Deepgram",
     speechModel: "nova-3-general",
-    ttsProvider: "Google",
-    voice: "en-US-Neural2-C",
+    ttsProvider: "ElevenLabs",
+    voice: "OZ0L6eISlOejga3XjDFt-v4_turbo",
+    echoPromptFiltering: true,
     language: "en-US",
     speechTimeout: 650,
     hints: "Mara Venn,North Quay,seal,dispenser,6148,6418"

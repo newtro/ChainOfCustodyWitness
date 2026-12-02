@@ -86,6 +86,8 @@ test("live mode signs the inbound webhook and gives judges the dial-in link", as
   const xml = await response.text();
   assert.match(xml, /<ConversationRelay url="wss:\/\/witness\.example\.test\/twilio\/relay"/);
   assert.match(xml, /welcomeGreetingInterruptible="speech"/);
+  assert.match(xml, /ttsProvider="ElevenLabs"/);
+  assert.match(xml, /voice="OZ0L6eISlOejga3XjDFt-v4_turbo"/);
   assert.match(xml, /<Hangup\/>/);
   assert.deepEqual(await (await fetch(origin + "/config.json")).json(), {phone: fields.To});
   assert.equal((await fetch(origin + "/interview.js")).status, 404);
@@ -107,7 +109,7 @@ test("the signed relay handles a full interview, interruption and isolated calls
           }, {once: true});
         });
       }
-      if (text === "What did you say?") assert.equal(state.heard, "I signed it over");
+      if (text === "What did you say?") assert.equal(state.heard, "Two sixteen");
       return localIntent(text, state.lastIntent);
     }
   });
@@ -119,10 +121,10 @@ test("the signed relay handles a full interview, interruption and isolated calls
   await once(socket, "open");
   send(socket, {type: "setup", callSid, connectionType: "initial"});
   send(socket, {type: "prompt", last: false, voicePrompt: "Scanner 6418"});
-  assert.match((await question(socket, "When did you sign?")).token, /two sixteen/);
+  assert.match((await question(socket, "When did you sign?")).token, /two sixteen/i);
   send(socket, {type: "prompt", last: true, voicePrompt: "Hold this turn"});
   await modelBegan;
-  send(socket, {type: "interrupt", utteranceUntilInterrupt: "I signed it over"});
+  send(socket, {type: "interrupt", utteranceUntilInterrupt: "Two sixteen"});
   await modelAborted;
   await question(socket, "What did you say?");
   assert.match((await question(socket, "The scanner shows 6418. Explain.")).token, /tab snapped/);
@@ -131,7 +133,7 @@ test("the signed relay handles a full interview, interruption and isolated calls
   const fresh = dial(origin, signature("wss://witness.example.test/twilio/relay/"));
   await once(fresh, "open");
   send(fresh, {type: "setup", callSid: "CA" + "2".repeat(32), connectionType: "initial"});
-  assert.match((await question(fresh, "Which seal?")).token, /six one four eight/);
+  assert.match((await question(fresh, "Which seal?")).token, /six one four eight/i);
   socket.close();
   fresh.close();
 });

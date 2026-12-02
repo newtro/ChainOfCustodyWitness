@@ -37,7 +37,7 @@ flowchart LR
     C <-->|Evidence gate and authored dialogue| E[Per-call case state]
 ```
 
-The model classifies what the caller is asking. The case engine decides what Mara can reveal and provides authored dialogue. Conversation Relay transcribes the caller, voices Mara's answers, and reports interruptions. The server cancels superseded work. A provider timeout falls back to a local classifier so the call can continue.
+The model classifies what the caller is asking. The case engine decides what Mara can reveal and provides authored dialogue. Conversation Relay transcribes the caller, voices Mara's answers with ElevenLabs Talia on v4 Turbo, and reports interruptions. The server cancels superseded work. A provider timeout falls back to a local classifier so the call can continue.
 
 The app keeps interview state in memory, discards it when the call ends, and does not record calls or log transcripts. Twilio and the configured speech providers process the call audio. The configured model provider receives the question and recent turn context. Calls are bounded to five minutes and 24 finalized prompts each, with up to four simultaneous sessions.
 

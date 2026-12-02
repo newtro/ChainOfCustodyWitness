@@ -1,12 +1,13 @@
-export const opening = "This is a fictional interview with an AI witness. Please leave personal details out. ... This is Mara Venn. I signed the transfer. The seal was the same when I handed over the crate.";
+export const openingClaim = "Mara Venn speaking. I signed the transfer. Same seal when I handed it over.";
+export const opening = `This is a fictional AI witness. Please keep personal details out. ${openingClaim}`;
 
 const replies = {
   timeline: [
-    "I signed it over at two sixteen. Central intake, west window. That's when it left my hands.",
+    "Two sixteen, at the west window. That's when it left my hands.",
     "Two sixteen. That's my signature on the line. I can tell you when I signed, and I can tell you what was on the crate."
   ],
   seal: [
-    "Seal six one four eight. I wrote that number down myself. Same seal as when it came off the truck.",
+    "Six one four eight. I wrote it down myself. Pretty sure that's what came off the truck.",
     "Six one four eight. The number on my line is the one I'm standing by."
   ],
   record: [
@@ -30,7 +31,7 @@ const replies = {
     "I can answer for the handoff. What do you want to know about it?"
   ],
   admitted: [
-    "I put seal six four one eight on it at the west window. The original tab snapped while I was moving the crate. I copied the old number onto the transfer sheet. I knew I should log the change.",
+    "Okay. Listen, the original tab snapped when I moved the crate. I put six four one eight on it at the west window. I wrote the old number down anyway. I shouldn't have done that.",
     "The tab on six one four eight snapped. I replaced it with six four one eight and kept the old number on my line."
   ],
   evidence: [
