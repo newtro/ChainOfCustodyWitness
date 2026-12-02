@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interview a witness by phone in this short Chain of Custody case.">
+  <title>The 02:16 Transfer | Chain of Custody</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/desk.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <span class="wordmark"><span class="mark" aria-hidden="true"></span> Chain of Custody</span>
+    <span class="case-id">Case file CW–01</span>
+  </header>
+  <main>
+    <div class="desk">
+      <section class="brief" aria-labelledby="case-title">
+        <p class="location">North Quay Transfer Depot</p>
+        <h1 id="case-title">The 02:16<br>Transfer</h1>
+        <p class="lede">Duty clerk Mara Venn says the crate left her hands with its original seal. You have the transfer sheet. Call her and see if her account holds up.</p>
+        <div class="contact">
+          <div><strong>Mara Venn</strong><span>Duty clerk, west window</span></div>
+          <a class="call" id="call" hidden>Call the witness</a>
+          <a class="call" id="practice-link" href="#practice" hidden>Practice interview</a>
+          <p id="connection" class="connection" role="status">Loading interview options…</p>
+        </div>
+        <p class="fiction">A fictional case with an AI witness. Leave personal details out of the interview.</p>
+      </section>
+      <article class="exhibit" aria-labelledby="sheet-title">
+        <div class="paper-heading">
+          <div>
+            <p>North Quay Transfer Depot</p>
+            <h2 id="sheet-title">Transfer sheet</h2>
+          </div>
+          <span class="stamp">Exhibit A</span>
+        </div>
+        <dl class="reference">
+          <div><dt>Shipment</dt><dd>NQ-184</dd></div>
+          <div><dt>Station</dt><dd>West window</dd></div>
+          <div><dt>Shift</dt><dd>Overnight</dd></div>
+        </dl>
+        <table>
+          <caption>Entries for shipment NQ-184</caption>
+          <thead><tr><th scope="col">Time</th><th scope="col">Source</th><th scope="col">Seal</th></tr></thead>
+          <tbody>
+            <tr><td><time datetime="02:14">02:14</time></td><td>Intake scanner</td><td class="seal">6418</td></tr>
+            <tr><td><time datetime="02:16">02:16</time></td><td>Manual transfer</td><td class="seal">6148</td></tr>
+          </tbody>
+        </table>
+        <div class="signed"><span class="signature">M. Venn</span><span>Duty clerk signature</span></div>
+        <p class="paper-foot">Records copy / NQ-184</p>
+      </article>
+    </div>
+    <section class="practice" id="practice" hidden aria-labelledby="practice-title">
+      <div class="practice-header">
+        <div><h2 id="practice-title">Practice interview</h2><p>Local text rehearsal for the case.</p></div>
+        <button type="button" class="reset" id="reset">Start over</button>
+      </div>
+      <div class="transcript" id="transcript" role="log" aria-label="Interview transcript" tabindex="0"></div>
+      <form id="question-form">
+        <label for="question">Question for Mara Venn</label>
+        <div class="form-row"><input id="question" name="question" maxlength="500" required autocomplete="off" type="text"><button>Ask witness</button></div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
