@@ -37,7 +37,7 @@ Target length is 1 minute 40 seconds. Use a real handset on speaker, an ordinary
 
 | Time | Picture and sound |
 | --- | --- |
-| 0:00–0:12 | Open on the desk beside a ringing phone. Start the call and hear Mara's opening claim. |
+| 0:00–0:12 | Open on the desk beside the handset. Dial and hear Mara's opening claim. |
 | 0:12–0:35 | Ask about the transfer. Interrupt with a follow-up about the seal. Show the call continuing. |
 | 0:35–1:04 | Bring the transfer sheet into view. Read the scanner entry to Mara, then let her answer play. |
 | 1:04–1:23 | Ask where to verify the admission. Leave room for the dispenser-log clue. |
@@ -45,7 +45,7 @@ Target length is 1 minute 40 seconds. Use a real handset on speaker, an ordinary
 
 ## Before submitting
 
-- [ ] Approve an open-source license for this demo and publish this standalone repository with its source, assets and setup instructions. Suggested license is MIT.
+- [x] Publish this standalone repository under the MIT license with its source, assets and setup instructions.
 - [ ] Configure a judge-accessible host and dedicated inbound number, verify the real call, and keep both available through February 16, 2027.
 - [ ] Film the real call and publish the under-three-minute video on YouTube.
 - [ ] Add the public repository URL, hosted demo URL, dedicated phone number, and public YouTube URL to Devpost.
