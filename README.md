@@ -40,3 +40,5 @@ flowchart LR
 The model classifies what the caller is asking. The case engine decides what Mara can reveal and provides authored dialogue. Conversation Relay transcribes the caller, voices Mara's answers, and reports interruptions. The server cancels superseded work. A provider timeout falls back to a local classifier so the call can continue.
 
 The app keeps interview state in memory, discards it when the call ends, and does not record calls or log transcripts. Twilio and the configured speech providers process the call audio. The configured model provider receives the question and recent turn context. Calls are bounded to five minutes and 24 finalized prompts each, with up to four simultaneous sessions.
+
+Set `WITNESS_BIND_HOST=127.0.0.1` for a local HTTPS reverse proxy. To bound a public event's call usage, set `WITNESS_RELAY_CALL_LIMIT` and `WITNESS_RELAY_LEDGER` together. Run one service instance with the ledger on persistent, writable storage. The ledger stores only admitted Twilio call IDs, so webhook retries and service restarts do not consume extra slots. `WITNESS_RELAY_UNTIL` optionally closes admissions at an ISO timestamp.

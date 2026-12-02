@@ -5,6 +5,7 @@ import twilio from "twilio";
 import {WebSocketServer, WebSocket} from "ws";
 import {freshInterview, nextTurn, opening} from "./interview.js";
 import {createClassifier} from "./model.js";
+import {createAdmission} from "./admission.js";
 
 const assets = new Map([
   ["/", ["text/html; charset=utf-8", "../public/index.html"]],
@@ -30,7 +31,15 @@ export function readConfig(env) {
     throw new Error("PUBLIC_ORIGIN must be an HTTPS origin without a trailing slash");
   }
   if (phone && !/^\+[1-9]\d{7,14}$/.test(phone)) throw new Error("TWILIO_PHONE_NUMBER must use E.164 format");
-  return {origin, token, phone, key, model: env.OPENAI_MODEL || "gpt-5.4-mini"};
+  const limit = env.WITNESS_RELAY_CALL_LIMIT ? Number(env.WITNESS_RELAY_CALL_LIMIT) : undefined;
+  const ledger = env.WITNESS_RELAY_LEDGER;
+  const until = env.WITNESS_RELAY_UNTIL ? Date.parse(env.WITNESS_RELAY_UNTIL) : undefined;
+  if (Boolean(ledger) !== Boolean(env.WITNESS_RELAY_CALL_LIMIT) ||
+    (limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1))) {
+    throw new Error("Set a positive WITNESS_RELAY_CALL_LIMIT and WITNESS_RELAY_LEDGER together");
+  }
+  if (Number.isNaN(until)) throw new Error("WITNESS_RELAY_UNTIL must be an ISO timestamp");
+  return {origin, token, phone, key, limit, ledger, until, model: env.OPENAI_MODEL || "gpt-5.4-mini"};
 }
 
 function send(response, status, type, body) {
@@ -147,6 +156,7 @@ export function createApp(config, {
   maxCallMs = MAX_CALL_MS,
   classify = createClassifier({...config, onFallback: () => console.warn("Voice intent model unavailable; using local classifier")})
 } = {}) {
+  const admit = createAdmission(config);
   const publicConfig = JSON.stringify({phone: config.phone ?? null});
   const sockets = new WebSocketServer({noServer: true, maxPayload: 16_384});
   const server = createServer(async (request, response) => {
@@ -163,6 +173,11 @@ export function createApp(config, {
         const signature = request.headers["x-twilio-signature"];
         if (typeof signature !== "string" || !twilio.validateRequest(config.token, signature, config.origin + voiceRoute, fields) ||
           fields.To !== config.phone) return send(response, 403, "text/plain", "Forbidden");
+        if (!admit(fields.CallSid)) {
+          const declined = new twilio.twiml.VoiceResponse();
+          declined.reject({reason: "busy"});
+          return send(response, 200, "text/xml; charset=utf-8", declined.toString());
+        }
         const url = config.origin.replace(/^https:/, "wss:") + relayRoute;
         return send(response, 200, "text/xml; charset=utf-8", voiceXml(url));
       } catch {
@@ -191,6 +206,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const config = readConfig(process.env);
   const {server} = createApp(config);
   const port = Number(process.env.PORT || 3000);
-  const host = config.origin ? "0.0.0.0" : "127.0.0.1";
+  const host = process.env.WITNESS_BIND_HOST || (config.origin ? "0.0.0.0" : "127.0.0.1");
   server.listen(port, host, () => console.log(`Witness desk listening on ${host}:${port}`));
 }

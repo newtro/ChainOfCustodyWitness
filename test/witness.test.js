@@ -166,3 +166,18 @@ test("model receives the context and can select only an authored response catego
   assert.equal(await classify("How could I check?", state, signal), "next");
   assert.equal(await classify("How could I check?", state, signal), "unknown");
 });
+
+test("call admissions persist across restarts and decline after the deployment limit", async (t) => {
+  const {mkdtemp, rm} = await import("node:fs/promises");
+  const {tmpdir} = await import("node:os");
+  const {join} = await import("node:path");
+  const {createAdmission} = await import("../src/admission.js");
+  const directory = await mkdtemp(join(tmpdir(), "witness-admission-"));
+  t.after(() => rm(directory, {force: true, recursive: true}));
+  const options = {ledger: join(directory, "calls.json"), limit: 1};
+  assert.equal(createAdmission(options)(callSid), true);
+  const restarted = createAdmission(options);
+  assert.equal(restarted(callSid), true);
+  assert.equal(restarted("CA" + "2".repeat(32)), false);
+  assert.equal(createAdmission({...options, until: Date.now() - 1})(callSid), false);
+});
