@@ -20,6 +20,13 @@ The original Chain of Custody game explored real-phone investigations. For this 
 
 **Built with** — Twilio Programmable Voice, Twilio Conversation Relay, Node.js, OpenAI, HTML/CSS/JavaScript.
 
+## Submission links
+
+- [Live evidence desk](https://witness.chainofcustody.party/)
+- Dial **+1 (205) 537-2361** from any regular phone that can reach a US number.
+- [Public source repository](https://github.com/newtro/ChainOfCustodyWitness)
+- [Public demo video](https://www.youtube.com/watch?v=xr46s9R64LA) (1:09)
+
 ## Live verification and judge instructions
 
 1. Open the hosted evidence desk. Dial the number shown there from a regular phone.
@@ -46,8 +53,8 @@ Target length is 1 minute 40 seconds. Use a real handset on speaker, an ordinary
 ## Before submitting
 
 - [x] Publish this standalone repository under the MIT license with its source, assets and setup instructions.
-- [ ] Configure a judge-accessible host and dedicated inbound number, verify the real call, and keep both available through February 16, 2027.
-- [ ] Film the real call and publish the under-three-minute video on YouTube.
+- [x] Configure a judge-accessible host and dedicated inbound number and verify the real call. Admissions are configured through February 16, 2027.
+- [x] Publish the captioned video with the recording of a production Twilio call.
 - [ ] Add the public repository URL, hosted demo URL, dedicated phone number, and public YouTube URL to Devpost.
 - [ ] Submit in Track 2 by January 25, 2027 at 8 p.m. Eastern.
 
