@@ -12,7 +12,7 @@
 
 You have two records for the same crate and a witness who swears the seal never changed. Open the transfer sheet and call Mara Venn. Ask what she remembers, interrupt to follow a lead, and confront her with the scanner entry. The next clue depends on what you establish in the interview.
 
-Twilio Conversation Relay carries the live phone call, transcribes the caller, voices Mara's responses, and handles interruptions. A language model interprets free-form questions. A case engine chooses what Mara can say based on the evidence raised so far, so the truth stays consistent across interviews.
+Twilio Conversation Relay carries the live phone call, transcribes the caller, voices Mara's responses with ElevenLabs v4 Turbo, and handles interruptions. A language model interprets free-form questions. A case engine chooses what Mara can say based on the evidence raised so far, so the truth stays consistent across interviews.
 
 **What we built during the hackathon**
 
@@ -25,7 +25,7 @@ The original Chain of Custody game explored real-phone investigations. For this 
 - [Live evidence desk](https://witness.chainofcustody.party/)
 - Dial **+1 (205) 537-2361** from any regular phone that can reach a US number.
 - [Public source repository](https://github.com/newtro/ChainOfCustodyWitness)
-- [Public demo video](https://www.youtube.com/watch?v=xr46s9R64LA) (1:09)
+- [Public demo video](https://www.youtube.com/watch?v=TGVFX3xDbb8) (1:04)
 
 ## Live verification and judge instructions
 
@@ -55,7 +55,7 @@ Target length is 1 minute 40 seconds. Use a real handset on speaker, an ordinary
 - [x] Publish this standalone repository under the MIT license with its source, assets and setup instructions.
 - [x] Configure a judge-accessible host and dedicated inbound number and verify the real call. Admissions are configured through February 16, 2027.
 - [x] Publish the captioned video with the recording of a production Twilio call.
-- [ ] Add the public repository URL, hosted demo URL, dedicated phone number, and public YouTube URL to Devpost.
+- [x] Add the public repository URL, hosted demo URL, dedicated phone number, and public YouTube URL to Devpost.
 - [ ] Submit in Track 2 by January 25, 2027 at 8 p.m. Eastern.
 
 [Official Hackathon Rules](https://twilio.devpost.com/rules)
